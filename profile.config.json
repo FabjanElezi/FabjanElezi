@@ -1,0 +1,43 @@
+{
+  "login": "FabjanElezi",
+  "displayName": "FABJAN",
+  "tagline": "MSc Information Systems student at FH Aachen",
+  "subline": "From Albania, now in Aachen · business, data and IT",
+  "about": [
+    { "msg": "shipping fabjanelezi.dev, my portfolio", "date": "2026-12-14", "head": true },
+    { "msg": "launched parafluent: English lessons + translation site", "date": "2026-11-08" },
+    { "msg": "started MSc Information Systems at FH Aachen", "date": "2026-09-01" },
+    { "msg": "finished BSc Business Informatics, thesis: CNN vs HOG + SVM", "date": "2026-07-01" },
+    { "msg": "IT infrastructure internship: VPN for a remote team", "date": "2026-04-01" },
+    { "msg": "web internship at Dominusoft: front-end + Django APIs", "date": "2025-03-01" },
+    { "msg": "init: Erasmus semester at Masaryk University, Brno", "date": "2025-02-01" }
+  ],
+  "stack": [
+    { "label": "TypeScript", "abbr": "TS", "bg": "#3178c6", "fg": "#ffffff" },
+    { "label": "JavaScript", "abbr": "JS", "bg": "#f7df1e", "fg": "#111111" },
+    { "label": "React", "abbr": "Re", "bg": "#20232a", "fg": "#61dafb" },
+    { "label": "Next.js", "abbr": "N", "bg": "#000000", "fg": "#ffffff" },
+    { "label": "Python", "abbr": "Py", "bg": "#3776ab", "fg": "#ffd43b" },
+    { "label": "Django", "abbr": "dj", "bg": "#0c4b33", "fg": "#ffffff" },
+    { "label": "PHP", "abbr": "php", "bg": "#777bb4", "fg": "#ffffff" },
+    { "label": "PostgreSQL", "abbr": "Pg", "bg": "#336791", "fg": "#ffffff" },
+    { "label": "Docker", "abbr": "Dk", "bg": "#2496ed", "fg": "#ffffff" },
+    { "label": "Apache Camel", "abbr": "Ca", "bg": "#e97826", "fg": "#ffffff" },
+    { "label": "RabbitMQ", "abbr": "MQ", "bg": "#ff6600", "fg": "#ffffff" },
+    { "label": "Vercel", "abbr": "▲", "bg": "#000000", "fg": "#ffffff" }
+  ],
+  "projects": [
+    { "name": "Dual-Vision-Analyzer", "desc": "Bachelor thesis: CNN vs HOG + SVM image classification, live in the browser.", "lang": "JavaScript", "tags": ["React", "TensorFlow.js"] },
+    { "name": "fabjanelezi.dev", "desc": "My portfolio site.", "lang": "TypeScript", "tags": ["Next.js", "React"] },
+    { "name": "fetech-analytics", "desc": "Retail BI dashboard: RFM segmentation, cohort retention, ETS forecasting.", "lang": "TypeScript", "tags": ["Next.js", "Recharts"] },
+    { "name": "videogame-library-db", "desc": "SQL database for a video game library.", "lang": "SQL", "tags": [] }
+  ],
+  "links": [
+    { "label": "Website", "url": "https://fabjanelezi.dev" },
+    { "label": "CV", "url": "https://fabjanelezi.dev/api/cv" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/fabjan-elezi/" },
+    { "label": "Email", "url": "mailto:fabjanelezi@proton.me" },
+    { "label": "Thesis", "url": "https://doi.org/10.5281/zenodo.22788781" },
+    { "label": "GitHub", "url": "https://github.com/FabjanElezi" }
+  ]
+}
