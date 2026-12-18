@@ -8,12 +8,10 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="cards/stats-dark.svg"><img src="cards/stats-light.svg" alt="Stats and languages" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="cards/streak-dark.svg"><img src="cards/streak-light.svg" alt="Contribution streak" width="100%"></picture>
-
 <a href="https://github.com/FabjanElezi/Dual-Vision-Analyzer"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project-1-dark.svg"><img src="cards/project-1-light.svg" alt="Dual-Vision-Analyzer" width="49%"></picture></a>
 <a href="https://github.com/FabjanElezi/fabjanelezi.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project-2-dark.svg"><img src="cards/project-2-light.svg" alt="fabjanelezi.dev" width="49%"></picture></a>
 <a href="https://github.com/FabjanElezi/fetech-analytics"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project-3-dark.svg"><img src="cards/project-3-light.svg" alt="fetech-analytics" width="49%"></picture></a>
-<a href="https://github.com/FabjanElezi/videogame-library-db"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project-4-dark.svg"><img src="cards/project-4-light.svg" alt="videogame-library-db" width="49%"></picture></a>
+<a href="https://github.com/FabjanElezi/parafluent"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project-4-dark.svg"><img src="cards/project-4-light.svg" alt="parafluent" width="49%"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="cards/push-dark.svg"><img src="cards/push-light.svg" alt="git push origin main" width="100%"></picture>
 

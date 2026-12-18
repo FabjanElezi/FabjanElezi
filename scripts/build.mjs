@@ -102,7 +102,7 @@ async function loadData() {
     repositories(ownerAffiliations:OWNER,privacy:PUBLIC,isFork:false,first:100){totalCount nodes{stargazerCount languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}
     pinnedItems(first:6,types:REPOSITORY){nodes{... on Repository{name description url primaryLanguage{name} repositoryTopics(first:3){nodes{topic{name}}}}}}
     contributionsCollection{totalCommitContributions totalPullRequestContributions totalIssueContributions restrictedContributionsCount
-      contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}`;
+      contributionCalendar{totalContributions}}}}`;
   const u = (await gql(q, { login: cfg.login })).user;
   const langs = {};
   let stars = 0;
@@ -110,7 +110,6 @@ async function loadData() {
     stars += r.stargazerCount;
     for (const e of r.languages.edges) langs[e.node.name] = (langs[e.node.name] || 0) + e.size;
   }
-  const LV = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
   const c = u.contributionsCollection;
   return {
     live: true,
@@ -121,24 +120,12 @@ async function loadData() {
     prs: c.totalPullRequestContributions,
     issues: c.totalIssueContributions,
     total: c.contributionCalendar.totalContributions + c.restrictedContributionsCount,
-    weeks: c.contributionCalendar.weeks.map((w) => w.contributionDays.map((x) => ({ date: x.date, n: x.contributionCount, l: LV[x.contributionLevel] ?? 0 }))),
     languages: Object.entries(langs).map(([name, size]) => ({ name, size })).sort((a, b) => b.size - a.size),
     pinned: u.pinnedItems.nodes.map((p) => ({
       name: p.name, desc: p.description || "", url: p.url, lang: p.primaryLanguage?.name || "",
       tags: p.repositoryTopics.nodes.map((n) => n.topic.name),
     })),
   };
-}
-
-function streaks(weeks) {
-  const days = weeks.flat();
-  let longest = 0, run = 0;
-  for (const x of days) { run = x.n > 0 ? run + 1 : 0; longest = Math.max(longest, run); }
-  let i = days.length - 1;
-  if (i >= 0 && days[i].n === 0) i--; // today may still be empty
-  let current = 0;
-  while (i >= 0 && days[i].n > 0) { current++; i--; }
-  return { current, longest };
 }
 
 // ---------- cards ----------
@@ -204,11 +191,12 @@ function stack(t) {
 }
 
 function stats(t, D) {
-  const items = [["commits", D.commits], ["PRs", D.prs], ["issues", D.issues], ["stars", D.stars], ["repos", D.repos]];
+  const items = [["commits", D.commits], ["PRs", D.prs], ["issues", D.issues], ["stars", D.stars], ["repos", D.repos]]
+    .filter(([label, v]) => v > 0 || (label !== "issues" && label !== "stars")); // hide these two while they are 0
   const max = Math.max(1, ...items.map((x) => x[1])), H = 12, sq = 12, gap = 3, base = 78 + H * (sq + gap);
   let body = title(t, 28, 36, "stats", "gh api user");
   items.forEach(([label, v], i) => {
-    const x = 40 + i * 76, n = v > 0 ? Math.max(1, Math.round(Math.sqrt(v / max) * H)) : 0;
+    const x = 40 + i * (380 / items.length), n = v > 0 ? Math.max(1, Math.round(Math.sqrt(v / max) * H)) : 0;
     for (let k = 0; k < n; k++) for (let c = 0; c < 3; c++)
       body += `<rect class="sq" style="${d(0.3 + i * 0.12 + k * 0.05)}" x="${x + c * (sq + gap)}" y="${base - (k + 1) * (sq + gap)}" width="${sq}" height="${sq}" fill="${t.levels[Math.min(4, 1 + Math.floor((k / H) * 4))]}"/>`;
     body += `<g class="fd" style="${d(0.6 + i * 0.12 + n * 0.05)}"><text x="${x + 21}" y="${base - n * (sq + gap) - 8}" font-size="14" text-anchor="middle" class="b">${fmt(v)}</text></g>
@@ -234,29 +222,6 @@ function stats(t, D) {
 <text x="${W - 28}" y="${80 + i * 24}" font-size="12" text-anchor="end" class="m">${(l.p * 100).toFixed(1)}%</text></g>`;
   });
   return svg(base + 34, t, body);
-}
-
-function streak(t, D) {
-  const s = streaks(D.weeks), sq = 10, st = 12, x0 = 64, y0 = 72;
-  let body = title(t, 28, 36, "streak", "git log --since='1 year'");
-  ["Mon", "Wed", "Fri"].forEach((n, i) => (body += `<text x="${x0 - 10}" y="${y0 + (1 + i * 2) * st + 9}" font-size="10" text-anchor="end" class="m">${n}</text>`));
-  let lastM = -1;
-  D.weeks.forEach((w, wi) => {
-    const m = new Date(w[0].date + "T00:00:00Z").getUTCMonth();
-    if (m !== lastM && wi < D.weeks.length - 2) {
-      body += `<text x="${x0 + wi * st}" y="${y0 - 8}" font-size="10" class="m">${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]}</text>`;
-      lastM = m;
-    }
-    w.forEach((day) => {
-      const dow = new Date(day.date + "T00:00:00Z").getUTCDay();
-      body += `<rect class="sq" style="${d(0.2 + wi * 0.025)}" x="${x0 + wi * st}" y="${y0 + dow * st}" width="${sq}" height="${sq}" rx="1.5" fill="${t.levels[day.l]}"/>`;
-    });
-  });
-  const rx = x0 + 53 * st + 22;
-  const block = (y, big, small) => `<text x="${rx}" y="${y}" font-size="20" class="r b">${big}</text><text x="${rx}" y="${y + 16}" font-size="10" class="m">${small}</text>`;
-  body += `<g class="fd" style="${d(1.6)}">${block(y0 + 14, fmt(D.total), "contributions")}${block(y0 + 50, s.current + " days", "current streak")}</g>`;
-  body += `<g class="fd" style="${d(1.8)}">${block(y0 + 86, s.longest + " days", "longest streak")}</g>`;
-  return svg(y0 + 7 * st + 46, t, body);
 }
 
 function wrap(text, n) {
@@ -312,7 +277,6 @@ for (const [mode, t] of Object.entries(THEMES)) {
   writeFileSync(join(OUT, `about-${mode}.svg`), about(t));
   writeFileSync(join(OUT, `stack-${mode}.svg`), stack(t));
   writeFileSync(join(OUT, `stats-${mode}.svg`), stats(t, D));
-  writeFileSync(join(OUT, `streak-${mode}.svg`), streak(t, D));
   writeFileSync(join(OUT, `push-${mode}.svg`), push(t, D));
   projects.slice(0, 4).forEach((p, i) => writeFileSync(join(OUT, `project-${i + 1}-${mode}.svg`), project(t, p, i)));
 }

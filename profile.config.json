@@ -2,7 +2,7 @@
   "login": "FabjanElezi",
   "displayName": "FABJAN",
   "tagline": "MSc Information Systems student at FH Aachen",
-  "subline": "From Albania, now in Aachen · business, data and IT",
+  "subline": "Business, data and IT",
   "about": [
     { "msg": "shipping fabjanelezi.dev, my portfolio", "date": "2026-12-14", "head": true },
     { "msg": "launched parafluent: English lessons + translation site", "date": "2026-11-08" },
@@ -30,7 +30,7 @@
     { "name": "Dual-Vision-Analyzer", "desc": "Bachelor thesis: CNN vs HOG + SVM image classification, live in the browser.", "lang": "JavaScript", "tags": ["React", "TensorFlow.js"] },
     { "name": "fabjanelezi.dev", "desc": "My portfolio site.", "lang": "TypeScript", "tags": ["Next.js", "React"] },
     { "name": "fetech-analytics", "desc": "Retail BI dashboard: RFM segmentation, cohort retention, ETS forecasting.", "lang": "TypeScript", "tags": ["Next.js", "Recharts"] },
-    { "name": "videogame-library-db", "desc": "SQL database for a video game library.", "lang": "SQL", "tags": [] }
+    { "name": "parafluent", "desc": "English lessons and translation site (parafluent.me).", "lang": "TypeScript", "tags": ["Next.js"] }
   ],
   "links": [
     { "label": "Website", "url": "https://fabjanelezi.dev" },
