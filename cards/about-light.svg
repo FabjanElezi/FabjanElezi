@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="264" viewBox="0 0 840 264">
 <style>
-text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:#18181b}
-.m{fill:#6b6b74}.r{fill:#d40f1b}.b{font-weight:700}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:#0b1220}
+.m{fill:#64748b}.r{fill:#0891b2}.b{font-weight:700}
 .sq{opacity:0;animation:pop .4s cubic-bezier(.2,.8,.2,1.2) forwards;transform-box:fill-box;transform-origin:center}
 .fd{opacity:0;animation:fd .6s ease-out forwards}
 .cur{animation:blink 1s steps(1) infinite}
@@ -10,22 +10,22 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',mo
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.sq,.fd{animation:none;opacity:1}.cur{animation:none}}
 </style>
-<rect x=".5" y=".5" width="839" height="263" rx="10" fill="#ffffff" stroke="#e4e4e7"/>
-<g class="fd" style="animation-delay:0.00s"><rect x="28" y="25" width="10" height="10" fill="#d40f1b"/>
+<rect x=".5" y=".5" width="839" height="263" rx="10" fill="#ffffff" stroke="#dbe4ec"/>
+<g class="fd" style="animation-delay:0.00s"><rect x="28" y="25" width="10" height="10" fill="#0891b2"/>
 <text x="46" y="36" font-size="15" class="b">about</text>
-<text x="105" y="36" font-size="13" class="m">git log --graph</text></g><rect class="fd" style="animation-delay:0.30s" x="35" y="60" width="2" height="168" fill="#d40f1b" opacity=".5"/><rect class="sq" style="animation-delay:0.40s" x="31" y="56" width="10" height="10" fill="#d40f1b"/>
+<text x="105" y="36" font-size="13" class="m">git log --graph</text></g><rect class="fd" style="animation-delay:0.30s" x="35" y="60" width="2" height="168" fill="#0891b2" opacity=".5"/><rect class="sq" style="animation-delay:0.40s" x="31" y="56" width="10" height="10" fill="#0891b2"/>
 <g class="fd" style="animation-delay:0.50s"><text x="58" y="66" font-size="13"><tspan class="m">ce64089</tspan> <tspan class="r b">(HEAD -&gt; main)</tspan> shipping fabjanelezi.dev, my portfolio</text>
-<text x="812" y="66" font-size="12" class="m" text-anchor="end">Dec 2026</text></g><rect class="sq" style="animation-delay:0.58s" x="31" y="84" width="10" height="10" fill="#d40f1b"/>
+<text x="812" y="66" font-size="12" class="m" text-anchor="end">Dec 2026</text></g><rect class="sq" style="animation-delay:0.58s" x="31" y="84" width="10" height="10" fill="#0891b2"/>
 <g class="fd" style="animation-delay:0.68s"><text x="58" y="94" font-size="13"><tspan class="m">274a1b4</tspan> launched parafluent: English lessons + translation site</text>
-<text x="812" y="94" font-size="12" class="m" text-anchor="end">Nov 2026</text></g><rect class="sq" style="animation-delay:0.76s" x="31" y="112" width="10" height="10" fill="#d40f1b"/>
+<text x="812" y="94" font-size="12" class="m" text-anchor="end">Nov 2026</text></g><rect class="sq" style="animation-delay:0.76s" x="31" y="112" width="10" height="10" fill="#0891b2"/>
 <g class="fd" style="animation-delay:0.86s"><text x="58" y="122" font-size="13"><tspan class="m">e1b5a4b</tspan> started MSc Information Systems at FH Aachen</text>
-<text x="812" y="122" font-size="12" class="m" text-anchor="end">Sep 2026</text></g><rect class="sq" style="animation-delay:0.94s" x="31" y="140" width="10" height="10" fill="#d40f1b"/>
+<text x="812" y="122" font-size="12" class="m" text-anchor="end">Sep 2026</text></g><rect class="sq" style="animation-delay:0.94s" x="31" y="140" width="10" height="10" fill="#0891b2"/>
 <g class="fd" style="animation-delay:1.04s"><text x="58" y="150" font-size="13"><tspan class="m">e8336eb</tspan> finished BSc Business Informatics, thesis: CNN vs HOG + SVM</text>
-<text x="812" y="150" font-size="12" class="m" text-anchor="end">Jul 2026</text></g><rect class="sq" style="animation-delay:1.12s" x="31" y="168" width="10" height="10" fill="#d40f1b"/>
+<text x="812" y="150" font-size="12" class="m" text-anchor="end">Jul 2026</text></g><rect class="sq" style="animation-delay:1.12s" x="31" y="168" width="10" height="10" fill="#0891b2"/>
 <g class="fd" style="animation-delay:1.22s"><text x="58" y="178" font-size="13"><tspan class="m">83ae60c</tspan> IT infrastructure internship: VPN for a remote team</text>
-<text x="812" y="178" font-size="12" class="m" text-anchor="end">Apr 2026</text></g><rect class="sq" style="animation-delay:1.30s" x="31" y="196" width="10" height="10" fill="#d40f1b"/>
+<text x="812" y="178" font-size="12" class="m" text-anchor="end">Apr 2026</text></g><rect class="sq" style="animation-delay:1.30s" x="31" y="196" width="10" height="10" fill="#0891b2"/>
 <g class="fd" style="animation-delay:1.40s"><text x="58" y="206" font-size="13"><tspan class="m">960beec</tspan> web internship at Dominusoft: front-end + Django APIs</text>
-<text x="812" y="206" font-size="12" class="m" text-anchor="end">Mar 2025</text></g><rect class="sq" style="animation-delay:1.48s" x="31" y="224" width="10" height="10" fill="#d40f1b"/>
+<text x="812" y="206" font-size="12" class="m" text-anchor="end">Mar 2025</text></g><rect class="sq" style="animation-delay:1.48s" x="31" y="224" width="10" height="10" fill="#0891b2"/>
 <g class="fd" style="animation-delay:1.58s"><text x="58" y="234" font-size="13"><tspan class="m">f7d74c3</tspan> init: Erasmus semester at Masaryk University, Brno</text>
 <text x="812" y="234" font-size="12" class="m" text-anchor="end">Feb 2025</text></g>
 </svg>

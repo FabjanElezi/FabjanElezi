@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="240" viewBox="0 0 840 240">
 <style>
-text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:#18181b}
-.m{fill:#6b6b74}.r{fill:#d40f1b}.b{font-weight:700}
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:#0b1220}
+.m{fill:#64748b}.r{fill:#0891b2}.b{font-weight:700}
 .sq{opacity:0;animation:pop .4s cubic-bezier(.2,.8,.2,1.2) forwards;transform-box:fill-box;transform-origin:center}
 .fd{opacity:0;animation:fd .6s ease-out forwards}
 .cur{animation:blink 1s steps(1) infinite}
@@ -10,32 +10,32 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',mo
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.sq,.fd{animation:none;opacity:1}.cur{animation:none}}
 </style>
-<rect x=".5" y=".5" width="839" height="239" rx="10" fill="#ffffff" stroke="#e4e4e7"/>
-<g class="fd" style="animation-delay:0.00s"><rect x="28" y="25" width="10" height="10" fill="#d40f1b"/>
+<rect x=".5" y=".5" width="839" height="239" rx="10" fill="#ffffff" stroke="#dbe4ec"/>
+<g class="fd" style="animation-delay:0.00s"><rect x="28" y="25" width="10" height="10" fill="#0891b2"/>
 <text x="46" y="36" font-size="15" class="b">stack</text>
-<text x="105" y="36" font-size="13" class="m">ls ~/stack | wc -l   12</text></g><g class="sq" style="animation-delay:0.30s"><rect x="71.33333333333333" y="62" width="44" height="44" rx="6" fill="#3178c6" stroke="#e4e4e7"/>
+<text x="105" y="36" font-size="13" class="m">ls ~/stack | wc -l   12</text></g><g class="sq" style="animation-delay:0.30s"><rect x="71.33333333333333" y="62" width="44" height="44" rx="6" fill="#3178c6" stroke="#dbe4ec"/>
 <text x="93.33333333333333" y="90" font-size="17" text-anchor="middle" class="b" style="fill:#ffffff">TS</text>
-<text x="93.33333333333333" y="124" font-size="11" text-anchor="middle" class="m">TypeScript</text></g><g class="sq" style="animation-delay:0.37s"><rect x="202" y="62" width="44" height="44" rx="6" fill="#f7df1e" stroke="#e4e4e7"/>
+<text x="93.33333333333333" y="124" font-size="11" text-anchor="middle" class="m">TypeScript</text></g><g class="sq" style="animation-delay:0.37s"><rect x="202" y="62" width="44" height="44" rx="6" fill="#f7df1e" stroke="#dbe4ec"/>
 <text x="224" y="90" font-size="17" text-anchor="middle" class="b" style="fill:#111111">JS</text>
-<text x="224" y="124" font-size="11" text-anchor="middle" class="m">JavaScript</text></g><g class="sq" style="animation-delay:0.44s"><rect x="332.66666666666663" y="62" width="44" height="44" rx="6" fill="#20232a" stroke="#e4e4e7"/>
+<text x="224" y="124" font-size="11" text-anchor="middle" class="m">JavaScript</text></g><g class="sq" style="animation-delay:0.44s"><rect x="332.66666666666663" y="62" width="44" height="44" rx="6" fill="#20232a" stroke="#dbe4ec"/>
 <text x="354.66666666666663" y="90" font-size="17" text-anchor="middle" class="b" style="fill:#61dafb">Re</text>
-<text x="354.66666666666663" y="124" font-size="11" text-anchor="middle" class="m">React</text></g><g class="sq" style="animation-delay:0.51s"><rect x="463.3333333333333" y="62" width="44" height="44" rx="6" fill="#000000" stroke="#e4e4e7"/>
+<text x="354.66666666666663" y="124" font-size="11" text-anchor="middle" class="m">React</text></g><g class="sq" style="animation-delay:0.51s"><rect x="463.3333333333333" y="62" width="44" height="44" rx="6" fill="#000000" stroke="#dbe4ec"/>
 <text x="485.3333333333333" y="90" font-size="17" text-anchor="middle" class="b" style="fill:#ffffff">N</text>
-<text x="485.3333333333333" y="124" font-size="11" text-anchor="middle" class="m">Next.js</text></g><g class="sq" style="animation-delay:0.58s"><rect x="594" y="62" width="44" height="44" rx="6" fill="#3776ab" stroke="#e4e4e7"/>
+<text x="485.3333333333333" y="124" font-size="11" text-anchor="middle" class="m">Next.js</text></g><g class="sq" style="animation-delay:0.58s"><rect x="594" y="62" width="44" height="44" rx="6" fill="#3776ab" stroke="#dbe4ec"/>
 <text x="616" y="90" font-size="17" text-anchor="middle" class="b" style="fill:#ffd43b">Py</text>
-<text x="616" y="124" font-size="11" text-anchor="middle" class="m">Python</text></g><g class="sq" style="animation-delay:0.65s"><rect x="724.6666666666666" y="62" width="44" height="44" rx="6" fill="#0c4b33" stroke="#e4e4e7"/>
+<text x="616" y="124" font-size="11" text-anchor="middle" class="m">Python</text></g><g class="sq" style="animation-delay:0.65s"><rect x="724.6666666666666" y="62" width="44" height="44" rx="6" fill="#0c4b33" stroke="#dbe4ec"/>
 <text x="746.6666666666666" y="90" font-size="17" text-anchor="middle" class="b" style="fill:#ffffff">dj</text>
-<text x="746.6666666666666" y="124" font-size="11" text-anchor="middle" class="m">Django</text></g><g class="sq" style="animation-delay:0.72s"><rect x="71.33333333333333" y="148" width="44" height="44" rx="6" fill="#777bb4" stroke="#e4e4e7"/>
+<text x="746.6666666666666" y="124" font-size="11" text-anchor="middle" class="m">Django</text></g><g class="sq" style="animation-delay:0.72s"><rect x="71.33333333333333" y="148" width="44" height="44" rx="6" fill="#777bb4" stroke="#dbe4ec"/>
 <text x="93.33333333333333" y="176" font-size="13" text-anchor="middle" class="b" style="fill:#ffffff">php</text>
-<text x="93.33333333333333" y="210" font-size="11" text-anchor="middle" class="m">PHP</text></g><g class="sq" style="animation-delay:0.79s"><rect x="202" y="148" width="44" height="44" rx="6" fill="#336791" stroke="#e4e4e7"/>
+<text x="93.33333333333333" y="210" font-size="11" text-anchor="middle" class="m">PHP</text></g><g class="sq" style="animation-delay:0.79s"><rect x="202" y="148" width="44" height="44" rx="6" fill="#336791" stroke="#dbe4ec"/>
 <text x="224" y="176" font-size="17" text-anchor="middle" class="b" style="fill:#ffffff">Pg</text>
-<text x="224" y="210" font-size="11" text-anchor="middle" class="m">PostgreSQL</text></g><g class="sq" style="animation-delay:0.86s"><rect x="332.66666666666663" y="148" width="44" height="44" rx="6" fill="#2496ed" stroke="#e4e4e7"/>
+<text x="224" y="210" font-size="11" text-anchor="middle" class="m">PostgreSQL</text></g><g class="sq" style="animation-delay:0.86s"><rect x="332.66666666666663" y="148" width="44" height="44" rx="6" fill="#2496ed" stroke="#dbe4ec"/>
 <text x="354.66666666666663" y="176" font-size="17" text-anchor="middle" class="b" style="fill:#ffffff">Dk</text>
-<text x="354.66666666666663" y="210" font-size="11" text-anchor="middle" class="m">Docker</text></g><g class="sq" style="animation-delay:0.93s"><rect x="463.3333333333333" y="148" width="44" height="44" rx="6" fill="#e97826" stroke="#e4e4e7"/>
+<text x="354.66666666666663" y="210" font-size="11" text-anchor="middle" class="m">Docker</text></g><g class="sq" style="animation-delay:0.93s"><rect x="463.3333333333333" y="148" width="44" height="44" rx="6" fill="#e97826" stroke="#dbe4ec"/>
 <text x="485.3333333333333" y="176" font-size="17" text-anchor="middle" class="b" style="fill:#ffffff">Ca</text>
-<text x="485.3333333333333" y="210" font-size="11" text-anchor="middle" class="m">Apache Camel</text></g><g class="sq" style="animation-delay:1.00s"><rect x="594" y="148" width="44" height="44" rx="6" fill="#ff6600" stroke="#e4e4e7"/>
+<text x="485.3333333333333" y="210" font-size="11" text-anchor="middle" class="m">Apache Camel</text></g><g class="sq" style="animation-delay:1.00s"><rect x="594" y="148" width="44" height="44" rx="6" fill="#ff6600" stroke="#dbe4ec"/>
 <text x="616" y="176" font-size="17" text-anchor="middle" class="b" style="fill:#ffffff">MQ</text>
-<text x="616" y="210" font-size="11" text-anchor="middle" class="m">RabbitMQ</text></g><g class="sq" style="animation-delay:1.07s"><rect x="724.6666666666666" y="148" width="44" height="44" rx="6" fill="#000000" stroke="#e4e4e7"/>
+<text x="616" y="210" font-size="11" text-anchor="middle" class="m">RabbitMQ</text></g><g class="sq" style="animation-delay:1.07s"><rect x="724.6666666666666" y="148" width="44" height="44" rx="6" fill="#000000" stroke="#dbe4ec"/>
 <text x="746.6666666666666" y="176" font-size="17" text-anchor="middle" class="b" style="fill:#ffffff">▲</text>
 <text x="746.6666666666666" y="210" font-size="11" text-anchor="middle" class="m">Vercel</text></g>
 </svg>

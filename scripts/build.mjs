@@ -18,16 +18,16 @@ const FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monos
 
 const THEMES = {
   dark: {
-    bg: "#0b0b0d", border: "#24242a", text: "#e8e8ea", muted: "#8a8a94",
-    red: "#ff2b2b", accent: "#ff5a5a",
-    levels: ["#1b1416", "#4d1015", "#8c141b", "#cc1a22", "#ff2b2b"],
-    shades: ["#ff2b2b", "#d01a22", "#9e1219", "#6e0d12", "#45090c", "#2a2a30"],
+    bg: "#070b12", border: "#1b2636", text: "#e2e8f0", muted: "#94a3b8",
+    main: "#22d3ee", accent: "#67e8f9",
+    levels: ["#0d1a24", "#164e63", "#0e7490", "#0891b2", "#22d3ee"],
+    shades: ["#22d3ee", "#0891b2", "#0e7490", "#155e75", "#164e63", "#263244"],
   },
   light: {
-    bg: "#ffffff", border: "#e4e4e7", text: "#18181b", muted: "#6b6b74",
-    red: "#d40f1b", accent: "#b0000b",
-    levels: ["#f1eded", "#f8c3c6", "#ef8088", "#e0333d", "#b5000c"],
-    shades: ["#d40f1b", "#e8434c", "#f07a81", "#f5a9ae", "#fad3d5", "#d4d4d8"],
+    bg: "#ffffff", border: "#dbe4ec", text: "#0b1220", muted: "#64748b",
+    main: "#0891b2", accent: "#0e7490",
+    levels: ["#eaf2f5", "#a5f3fc", "#22d3ee", "#0891b2", "#0e7490"],
+    shades: ["#0891b2", "#06b6d4", "#22d3ee", "#67e8f9", "#a5f3fc", "#cbd5e1"],
   },
 };
 
@@ -40,7 +40,7 @@ function svg(h, t, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${h}" viewBox="0 0 ${W} ${h}">
 <style>
 text{font-family:${FONT};fill:${t.text}}
-.m{fill:${t.muted}}.r{fill:${t.red}}.b{font-weight:700}
+.m{fill:${t.muted}}.r{fill:${t.main}}.b{font-weight:700}
 .sq{opacity:0;animation:pop .4s cubic-bezier(.2,.8,.2,1.2) forwards;transform-box:fill-box;transform-origin:center}
 .fd{opacity:0;animation:fd .6s ease-out forwards}
 .cur{animation:blink 1s steps(1) infinite}
@@ -55,7 +55,7 @@ ${body}
 }
 
 function title(t, x, y, name, cmd, delay = 0) {
-  return `<g class="fd" style="${d(delay)}"><rect x="${x}" y="${y - 11}" width="10" height="10" fill="${t.red}"/>
+  return `<g class="fd" style="${d(delay)}"><rect x="${x}" y="${y - 11}" width="10" height="10" fill="${t.main}"/>
 <text x="${x + 18}" y="${y}" font-size="15" class="b">${esc(name)}</text>
 <text x="${x + 18 + name.length * 9.4 + 12}" y="${y}" font-size="13" class="m">${esc(cmd)}</text></g>`;
 }
@@ -135,7 +135,7 @@ function header(t) {
   if (portrait) {
     const n = portrait.length, cell = Math.floor(190 / n);
     const pr = rng(7);
-    const stops = [[0, [18, 0, 3]], [0.55, [214, 20, 28]], [1, [255, 128, 128]]];
+    const stops = [[0, [8, 51, 68]], [0.27, [14, 116, 144]], [0.47, [8, 145, 178]], [0.72, [34, 211, 238]], [1, [165, 243, 252]]];
     const col = (v) => {
       let i = 0; while (i < stops.length - 2 && v > stops[i + 1][0]) i++;
       const [a, ca] = stops[i], [b, cb] = stops[i + 1], k = Math.min(1, Math.max(0, (v - a) / (b - a)));
@@ -154,24 +154,24 @@ function header(t) {
     g.forEach((row, y) => [...row].forEach((bit, x) => {
       if (bit !== "1") return;
       const col = ci * 6 + x;
-      body += `<rect class="sq" style="${d(0.15 + col * 0.03 + r() * 0.12)}" x="${x0 + col * step}" y="${30 + y * step}" width="${cell}" height="${cell}" rx="1" fill="${t.red}"/>`;
+      body += `<rect class="sq" style="${d(0.15 + col * 0.03 + r() * 0.12)}" x="${x0 + col * step}" y="${30 + y * step}" width="${cell}" height="${cell}" rx="1" fill="${t.main}"/>`;
     }));
   });
   const ty = 30 + 7 * step + 30;
   body += `<g class="fd" style="${d(1.4)}"><text x="${x0}" y="${ty}" font-size="15" class="b">${esc(cfg.tagline)}</text>
 <text x="${x0}" y="${ty + 22}" font-size="13" class="m">${esc(cfg.subline)}</text></g>
-<rect class="cur" x="${x0 + cfg.tagline.length * 9.1 + 6}" y="${ty - 13}" width="9" height="16" fill="${t.red}"/>`;
+<rect class="cur" x="${x0 + cfg.tagline.length * 9.1 + 6}" y="${ty - 13}" width="9" height="16" fill="${t.main}"/>`;
   return svg(Math.max(ty + 44, portrait ? 30 + portrait.length * Math.floor(190 / portrait.length) : 0), t, body);
 }
 
 function about(t) {
   const y0 = 66, lh = 28, n = cfg.about.length;
   let body = title(t, 28, 36, "about", "git log --graph");
-  body += `<rect class="fd" style="${d(0.3)}" x="35" y="${y0 - 6}" width="2" height="${(n - 1) * lh}" fill="${t.red}" opacity=".5"/>`;
+  body += `<rect class="fd" style="${d(0.3)}" x="35" y="${y0 - 6}" width="2" height="${(n - 1) * lh}" fill="${t.main}" opacity=".5"/>`;
   cfg.about.forEach((e, i) => {
     const y = y0 + i * lh, hash = createHash("sha1").update(e.msg).digest("hex").slice(0, 7);
     const date = e.date ? new Date(e.date + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }) : "";
-    body += `<rect class="sq" style="${d(0.4 + i * 0.18)}" x="31" y="${y - 10}" width="10" height="10" fill="${t.red}"/>
+    body += `<rect class="sq" style="${d(0.4 + i * 0.18)}" x="31" y="${y - 10}" width="10" height="10" fill="${t.main}"/>
 <g class="fd" style="${d(0.5 + i * 0.18)}"><text x="58" y="${y}" font-size="13"><tspan class="m">${hash}</tspan>${e.head ? ` <tspan class="r b">(HEAD -&gt; main)</tspan>` : ""} ${esc(e.msg)}</text>
 <text x="${W - 28}" y="${y}" font-size="12" class="m" text-anchor="end">${esc(date)}</text></g>`;
   });
@@ -241,14 +241,14 @@ function project(t, p, i) {
 <rect x="18" y="22" width="12" height="15" rx="2" fill="none" stroke="${t.muted}" stroke-width="1.6"/><rect x="21" y="26" width="6" height="2" fill="${t.muted}"/></g>
 <g class="fd" style="${d(0.2 + i * 0.1)}"><text x="40" y="35" font-size="16" class="r b">${esc(p.name)}</text>
 <text x="${48 + p.name.length * 10}" y="34" font-size="10" class="m">Public</text>`;
-  [0, 1, 2].forEach((k) => (body += `<rect x="${PW - 54 + k * 11}" y="25" width="8" height="8" fill="${t.red}" opacity="${1 - k * 0.3}"/>`));
+  [0, 1, 2].forEach((k) => (body += `<rect x="${PW - 54 + k * 11}" y="25" width="8" height="8" fill="${t.main}" opacity="${1 - k * 0.3}"/>`));
   lines.forEach((l, k) => (body += `<text x="18" y="${68 + k * 19}" font-size="12.5">${esc(l)}</text>`));
   let tx = 18;
-  if (p.lang) { body += `<rect x="${tx}" y="${PH - 30}" width="10" height="10" rx="5" fill="${t.red}"/><text x="${tx + 16}" y="${PH - 21}" font-size="11.5" class="b">${esc(p.lang)}</text>`; tx += 26 + p.lang.length * 7.5; }
+  if (p.lang) { body += `<rect x="${tx}" y="${PH - 30}" width="10" height="10" rx="5" fill="${t.main}"/><text x="${tx + 16}" y="${PH - 21}" font-size="11.5" class="b">${esc(p.lang)}</text>`; tx += 26 + p.lang.length * 7.5; }
   tags.forEach((g) => { body += `<text x="${tx}" y="${PH - 21}" font-size="11" class="m">${esc(g)}</text>`; tx += 16 + g.length * 7; });
   body += "</g>";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${PW}" height="${PH}" viewBox="0 0 ${PW} ${PH}">
-<style>text{font-family:${FONT};fill:${t.text}}.m{fill:${t.muted}}.r{fill:${t.red}}.b{font-weight:700}
+<style>text{font-family:${FONT};fill:${t.text}}.m{fill:${t.muted}}.r{fill:${t.main}}.b{font-weight:700}
 .sq{opacity:0;animation:pop .4s ease-out forwards;transform-box:fill-box;transform-origin:center}.fd{opacity:0;animation:fd .6s ease-out forwards}
 @keyframes pop{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:scale(1)}}@keyframes fd{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.sq,.fd{animation:none;opacity:1}}</style>
@@ -258,7 +258,7 @@ function project(t, p, i) {
 function push(t, D) {
   const n = 48, objs = D.total || 0;
   let body = `<text x="28" y="34" font-size="13"><tspan class="r b">$</tspan> git push origin main</text>`;
-  for (let k = 0; k < n; k++) body += `<rect class="sq" style="${d(0.3 + k * 0.035)}" x="${28 + k * 13}" y="48" width="10" height="10" fill="${t.red}"/>`;
+  for (let k = 0; k < n; k++) body += `<rect class="sq" style="${d(0.3 + k * 0.035)}" x="${28 + k * 13}" y="48" width="10" height="10" fill="${t.main}"/>`;
   body += `<text class="fd" style="${d(0.3 + n * 0.035)}" x="${28 + n * 13 + 10}" y="58" font-size="11"><tspan class="m">100% (${fmt(objs)}/${fmt(objs)}), done.</tspan></text>`;
   return svg(78, t, body);
 }
